@@ -6,6 +6,13 @@
 #include <sstream>
 #include <string>
 
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 namespace {
 std::string json_escape(const std::string& value) {
     std::string out;
@@ -37,6 +44,9 @@ void usage() {
 }
 
 int main(int argc, char** argv) {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
     if (argc < 3) { usage(); return 2; }
     const std::string command = argv[1];
     std::string source;
@@ -107,3 +117,4 @@ int main(int argc, char** argv) {
     usage();
     return 2;
 }
+
