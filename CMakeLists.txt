@@ -1,6 +1,11 @@
 cmake_minimum_required(VERSION 3.20)
 project(cmake_repo_auditor VERSION 1.0.0 LANGUAGES CXX)
 
+# Keep UTF-8 source literals portable, including MSVC builds on Windows.
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
+
 option(SEC3_BUILD_TESTS "Build unit tests" ON)
 
 add_library(sec3_core
@@ -28,3 +33,4 @@ if(SEC3_BUILD_TESTS)
     include(GoogleTest)
     gtest_discover_tests(sec3_tests)
 endif()
+
