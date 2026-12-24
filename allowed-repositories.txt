@@ -1,0 +1,3 @@
+# Разрешённые Git-репозитории, по одному URL на строку
+https://github.com/fmtlib/fmt
+https://github.com/google/googletest
